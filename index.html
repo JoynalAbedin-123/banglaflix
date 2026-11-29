@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BanglaFlix - মুভি ডাউনলোড ও স্ট্রিমিং পোর্টাল</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Hind Siliguri', sans-serif; background-color: #0b0f19; color: #f1f5f9; }
+    .movie-card:hover img { transform: scale(1.05); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="bg-slate-900/90 backdrop-blur border-b border-slate-800 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="bg-red-600 text-white font-bold px-2.5 py-1 rounded text-lg">BF</span>
+        <h1 class="text-2xl font-bold text-white tracking-wide">Bangla<span class="text-red-500">Flix</span></h1>
+      </div>
+      <div class="flex items-center gap-2 flex-1 max-w-md">
+        <input id="searchInput" type="text" placeholder="মুভির নাম লিখে খুঁজুন..." class="w-full bg-slate-800 text-sm text-white px-4 py-2 rounded-lg border border-slate-700 focus:outline-none focus:border-red-500" oninput="renderMovies()">
+      </div>
+      <button onclick="openAdminAuth()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold px-4 py-2 rounded-lg text-sm transition">
+        আয়ের ড্যাশবোর্ড / অ্যাডমিন
+      </button>
+    </div>
+  </header>
+
+  <!-- Ad Banner Top -->
+  <div class="max-w-7xl mx-auto w-full px-4 mt-4">
+    <div id="topAdSlot" class="bg-slate-800/70 border border-dashed border-slate-600 rounded-lg p-3 text-center text-xs text-slate-400">
+      [বিজ্ঞাপন স্থান - অ্যাডমিন প্যানেল থেকে আপনার Adsterra / Monetag ব্যানার কোড বসান]
+    </div>
+  </div>
+
+  <!-- Category Filter -->
+  <div class="max-w-7xl mx-auto w-full px-4 mt-6 flex gap-2 overflow-x-auto pb-2">
+    <button onclick="filterCategory('All')" class="cat-btn bg-red-600 text-white px-4 py-1.5 rounded-full text-sm font-medium">সব মুভি</button>
+    <button onclick="filterCategory('বাংলা')" class="cat-btn bg-slate-800 text-slate-300 hover:bg-slate-700 px-4 py-1.5 rounded-full text-sm font-medium">বাংলা</button>
+    <button onclick="filterCategory('হিন্দি')" class="cat-btn bg-slate-800 text-slate-300 hover:bg-slate-700 px-4 py-1.5 rounded-full text-sm font-medium">হিন্দি</button>
+    <button onclick="filterCategory('হলিউড')" class="cat-btn bg-slate-800 text-slate-300 hover:bg-slate-700 px-4 py-1.5 rounded-full text-sm font-medium">হলিউড</button>
+    <button onclick="filterCategory('সাউথ ইন্ডিয়ান')" class="cat-btn bg-slate-800 text-slate-300 hover:bg-slate-700 px-4 py-1.5 rounded-full text-sm font-medium">সাউথ ইন্ডিয়ান</button>
+  </div>
+
+  <!-- Movie Grid -->
+  <main class="max-w-7xl mx-auto w-full px-4 py-6 flex-1">
+    <div id="movieGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5"></div>
+  </main>
+
+  <!-- Download Ad Verification Modal -->
+  <div id="downloadModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-md w-full p-6 text-center space-y-4">
+      <h3 id="modalMovieTitle" class="text-xl font-bold text-white">মুভি ডাউনলোড</h3>
+      <p class="text-sm text-slate-300">ডাউনলোড লিংক আনলক করতে নিচের বিজ্ঞাপনটি দেখুন এবং টাইমার শেষ হওয়া পর্যন্ত অপেক্ষা করুন।</p>
+      
+      <div class="bg-slate-800 border border-slate-700 rounded-lg p-4">
+        <p class="text-xs text-amber-400 mb-2">স্পন্সরড বিজ্ঞাপন</p>
+        <a id="smartLinkAnchor" href="#" target="_blank" onclick="recordAdClick()" class="inline-block bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded">
+          বিজ্ঞাপন ভিজিট করুন (Open Offer)
+        </a>
+      </div>
+
+      <div id="timerBox" class="text-lg font-bold text-red-400">অপেক্ষা করুন: <span id="countdown">5</span> সেকেন্ড</div>
+      
+      <a id="finalDownloadBtn" href="#" target="_blank" onclick="recordDownload()" class="hidden w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-lg transition">
+        লিংক ভেরিফাইড - এখন ডাউনলোড করুন
+      </a>
+      <button onclick="closeDownloadModal()" class="text-xs text-slate-400 hover:text-white underline">বন্ধ করুন</button>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="authModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-sm w-full p-6 space-y-4">
+      <h3 class="text-lg font-bold text-white">অ্যাডমিন লগইন (BanglaFlix)</h3>
+      <input id="adminPassInput" type="password" placeholder="পাসওয়ার্ড দিন..." class="w-full bg-slate-800 text-white px-3 py-2 rounded border border-slate-700 focus:outline-none focus:border-red-500">
+      <p id="authError" class="text-xs text-red-400 hidden">ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।</p>
+      <div class="flex gap-2">
+        <button onclick="verifyAdmin()" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-semibold py-2 rounded">লগইন</button>
+        <button onclick="closeAuthModal()" class="px-4 py-2 bg-slate-800 text-slate-300 rounded">বাতিল</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="adminModal" class="fixed inset-0 bg-black/90 hidden overflow-y-auto z-50 p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-4xl mx-auto my-6 p-6 space-y-6">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-4">
+        <h2 class="text-xl font-bold text-amber-400">BanglaFlix - আয়ের ড্যাশবোর্ড ও কন্ট্রোল প্যানেল</h2>
+        <button onclick="closeAdminModal()" class="bg-slate-800 hover:bg-slate-700 text-white px-3 py-1 rounded text-sm">বন্ধ করুন ✕</button>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+          <p class="text-xs text-slate-400">মোট বিজ্ঞাপন ভিউ / ক্লিক</p>
+          <p id="statViews" class="text-2xl font-bold text-blue-400 mt-1">0</p>
+        </div>
+        <div class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+          <p class="text-xs text-slate-400">মোট সফল ডাউনলোড</p>
+          <p id="statDownloads" class="text-2xl font-bold text-emerald-400 mt-1">0</p>
+        </div>
+        <div class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+          <p class="text-xs text-slate-400">আনুমানিক মোট আয় (BDT)</p>
+          <p id="statEarnings" class="text-2xl font-bold text-amber-400 mt-1">৳ 0.00</p>
+        </div>
+      </div>
+
+      <!-- Monetization Settings -->
+      <div class="bg-slate-800/60 p-4 rounded-lg border border-slate-700 space-y-3">
+        <h3 class="font-semibold text-white">বিজ্ঞাপন নেটওয়ার্ক ও মনিটাইজেশন সেটিংস</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs text-slate-400">Direct Smart-Link URL (Adsterra / Monetag / ShrinkMe)</label>
+            <input id="smartLinkInput" type="text" placeholder="https://your-ad-network-link.com" class="w-full bg-slate-900 text-sm text-white px-3 py-2 rounded border border-slate-700 mt-1">
+          </div>
+          <div>
+            <label class="text-xs text-slate-400">প্রতি ডাউনলোডে আনুমানিক আয় (টাকায়)</label>
+            <input id="rateInput" type="number" step="0.1" value="1.5" class="w-full bg-slate-900 text-sm text-white px-3 py-2 rounded border border-slate-700 mt-1">
+          </div>
+        </div>
+        <button onclick="saveAdSettings()" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded">সেটিংস সেভ করুন</button>
+      </div>
+
+      <!-- Add New Movie -->
+      <div class="bg-slate-800/60 p-4 rounded-lg border border-slate-700 space-y-3">
+        <h3 class="font-semibold text-white">নতুন মুভি আপলোড / যুক্ত করুন</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="mTitle" type="text" placeholder="মুভির নাম (যেমন: তুফান ২০২৪)" class="bg-slate-900 text-sm text-white px-3 py-2 rounded border border-slate-700">
+          <select id="mCategory" class="bg-slate-900 text-sm text-white px-3 py-2 rounded border border-slate-700">
+            <option value="বাংলা">বাংলা</option>
+            <option value="হিন্দি">হিন্দি</option>
+            <option value="হলিউড">হলিউড</option>
+            <option value="সাউথ ইন্ডিয়ান">সাউথ ইন্ডিয়ান</option>
+          </select>
+          <input id="mSize" type="text" placeholder="ফাইল সাইজ ও কোয়ালিটি (যেমন: 1.2 GB • 1080p)" class="bg-slate-900 text-sm text-white px-3 py-2 rounded border border-slate-700">
+          <input id="mPoster" type="text" placeholder="পোস্টার ছবির লিংক (URL)" class="bg-slate-900 text-sm text-white px-3 py-2 rounded border border-slate-700">
+          <input id="mLink" type="text" placeholder="মুভি ডাউনলোড বা শর্ট-লিংক URL" class="sm:col-span-2 bg-slate-900 text-sm text-white px-3 py-2 rounded border border-slate-700">
+        </div>
+        <button onclick="addMovie()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded">+ মুভি যুক্ত করুন</button>
+      </div>
+
+      <!-- Manage Movies & Password -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-slate-800/60 p-4 rounded-lg border border-slate-700">
+          <h3 class="font-semibold text-white mb-2">তালিকাভুক্ত মুভিসমূহ</h3>
+          <div id="adminMovieList" class="space-y-2 max-h-48 overflow-y-auto text-sm"></div>
+        </div>
+        <div class="bg-slate-800/60 p-4 rounded-lg border border-slate-700 space-y-3">
+          <h3 class="font-semibold text-white">অ্যাডমিন পাসওয়ার্ড পরিবর্তন করুন</h3>
+          <input id="newPassInput" type="password" placeholder="নতুন পাসওয়ার্ড লিখুন" class="w-full bg-slate-900 text-sm text-white px-3 py-2 rounded border border-slate-700">
+          <button onclick="changePassword()" class="bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold px-4 py-2 rounded">পাসওয়ার্ড আপডেট করুন</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 border-t border-slate-800 py-4 text-center text-xs text-slate-400">
+    © 2026 BanglaFlix. সর্বস্বত্ব সংরক্ষিত। কেবল বৈধ ও কপিরাইট-মুক্ত কন্টেন্ট শেয়ার করার জন্য।
+  </footer>
+
+  <script>
+    const defaultMovies = [
+      { id: 1, title: "প্রিয়তমা (Priyotoma)", category: "বাংলা", size: "1.4 GB • 1080p", poster: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&q=80", link: "https://example.com/download1" },
+      { id: 2, title: "জাওয়ান (Jawan)", category: "হিন্দি", size: "2.1 GB • 1080p", poster: "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=500&q=80", link: "https://example.com/download2" },
+      { id: 3, title: "ইনসেপশন (Inception)", category: "হলিউড", size: "1.8 GB • 1080p", poster: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500&q=80", link: "https://example.com/download3" },
+      { id: 4, title: "পুষ্পা (Pushpa)", category: "সাউথ ইন্ডিয়ান", size: "1.9 GB • 1080p", poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&q=80", link: "https://example.com/download4" }
+    ];
+
+    let movies = JSON.parse(localStorage.getItem('bf_movies')) || defaultMovies;
+    let stats = JSON.parse(localStorage.getItem('bf_stats')) || { views: 0, downloads: 0, rate: 1.5, smartLink: "https://www.google.com" };
+    let adminPass = localStorage.getItem('bf_pass') || "Himel@123";
+    let currentCat = "All";
+    let timerInterval;
+
+    function saveAll() {
+      localStorage.setItem('bf_movies', JSON.stringify(movies));
+      localStorage.setItem('bf_stats', JSON.stringify(stats));
+      localStorage.setItem('bf_pass', adminPass);
+    }
+
+    function filterCategory(cat) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.className = btn.innerText.includes(cat === 'All' ? 'সব' : cat)
+          ? "cat-btn bg-red-600 text-white px-4 py-1.5 rounded-full text-sm font-medium"
+          : "cat-btn bg-slate-800 text-slate-300 hover:bg-slate-700 px-4 py-1.5 rounded-full text-sm font-medium";
+      });
+      renderMovies();
+    }
+
+    function renderMovies() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const grid = document.getElementById('movieGrid');
+      const filtered = movies.filter(m => (currentCat === 'All' || m.category === currentCat) && m.title.toLowerCase().includes(q));
+      grid.innerHTML = filtered.map(m => `
+        <div class="movie-card bg-slate-900 border border-slate-800 rounded-xl overflow-hidden flex flex-col">
+          <div class="relative overflow-hidden aspect-[2/3] bg-slate-800">
+            <img src="${m.poster}" alt="${m.title}" class="w-full h-full object-cover transition duration-300">
+            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs font-semibold px-2 py-0.5 rounded">${m.category}</span>
+          </div>
+          <div class="p-3 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-white text-base line-clamp-1">${m.title}</h3>
+              <p class="text-xs text-slate-400 mt-1">${m.size}</p>
+            </div>
+            <button onclick="startDownload(${m.id})" class="mt-3 w-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold py-2 rounded-lg transition">
+              ডাউনলোড করুন
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function startDownload(id) {
+      const movie = movies.find(m => m.id === id);
+      if (!movie) return;
+      stats.views++;
+      saveAll();
+      document.getElementById('modalMovieTitle').innerText = movie.title;
+      document.getElementById('smartLinkAnchor').href = stats.smartLink || "#";
+      document.getElementById('finalDownloadBtn').href = movie.link;
+      document.getElementById('finalDownloadBtn').classList.add('hidden');
+      document.getElementById('timerBox').classList.remove('hidden');
+      
+      let sec = 5;
+      document.getElementById('countdown').innerText = sec;
+      document.getElementById('downloadModal').classList.remove('hidden');
+      document.getElementById('downloadModal').classList.add('flex');
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        sec--;
+        document.getElementById('countdown').innerText = sec;
+        if (sec <= 0) {
+          clearInterval(timerInterval);
+          document.getElementById('timerBox').classList.add('hidden');
+          document.getElementById('finalDownloadBtn').classList.remove('hidden');
+        }
+      }, 1000);
+    }
+
+    function closeDownloadModal() {
+      clearInterval(timerInterval);
+      document.getElementById('downloadModal').classList.add('hidden');
+      document.getElementById('downloadModal').classList.remove('flex');
+    }
+
+    function recordAdClick() { stats.views++; saveAll(); }
+    function recordDownload() { stats.downloads++; saveAll(); }
+
+    function openAdminAuth() {
+      document.getElementById('adminPassInput').value = '';
+      document.getElementById('authError').classList.add('hidden');
+      document.getElementById('authModal').classList.remove('hidden');
+      document.getElementById('authModal').classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+      document.getElementById('authModal').classList.remove('flex');
+    }
+
+    function verifyAdmin() {
+      if (document.getElementById('adminPassInput').value === adminPass) {
+        closeAuthModal();
+        updateAdminUI();
+        document.getElementById('adminModal').classList.remove('hidden');
+      } else {
+        document.getElementById('authError').classList.remove('hidden');
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    function updateAdminUI() {
+      document.getElementById('statViews').innerText = stats.views;
+      document.getElementById('statDownloads').innerText = stats.downloads;
+      document.getElementById('statEarnings').innerText = '৳ ' + (stats.downloads * stats.rate).toFixed(2);
+      document.getElementById('smartLinkInput').value = stats.smartLink;
+      document.getElementById('rateInput').value = stats.rate;
+
+      document.getElementById('adminMovieList').innerHTML = movies.map(m => `
+        <div class="flex justify-between items-center bg-slate-900 p-2 rounded border border-slate-700">
+          <span>${m.title} (${m.category})</span>
+          <button onclick="deleteMovie(${m.id})" class="text-red-400 hover:text-red-300 text-xs">মুছুন</button>
+        </div>
+      `).join('');
+    }
+
+    function saveAdSettings() {
+      stats.smartLink = document.getElementById('smartLinkInput').value;
+      stats.rate = parseFloat(document.getElementById('rateInput').value) || 0;
+      saveAll();
+      updateAdminUI();
+      alert('সেটিংস সেভ হয়েছে!');
+    }
+
+    function addMovie() {
+      const title = document.getElementById('mTitle').value.trim();
+      const category = document.getElementById('mCategory').value;
+      const size = document.getElementById('mSize').value.trim() || '1.0 GB • HD';
+      const poster = document.getElementById('mPoster').value.trim() || 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500&q=80';
+      const link = document.getElementById('mLink').value.trim();
+      if (!title || !link) return alert('মুভির নাম এবং ডাউনলোড লিংক অবশ্যই দিন!');
+      movies.unshift({ id: Date.now(), title, category, size, poster, link });
+      saveAll();
+      renderMovies();
+      updateAdminUI();
+      document.getElementById('mTitle').value = '';
+      document.getElementById('mLink').value = '';
+      alert('নতুন মুভি যুক্ত হয়েছে!');
+    }
+
+    function deleteMovie(id) {
+      movies = movies.filter(m => m.id !== id);
+      saveAll();
+      renderMovies();
+      updateAdminUI();
+    }
+
+    function changePassword() {
+      const np = document.getElementById('newPassInput').value.trim();
+      if (np.length < 4) return alert('পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে!');
+      adminPass = np;
+      saveAll();
+      document.getElementById('newPassInput').value = '';
+      alert('পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!');
+    }
+
+    renderMovies();
+  </script>
+</body>
+</html>
