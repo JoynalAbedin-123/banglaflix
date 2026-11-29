@@ -18,7 +18,6 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
         
-        /* Header */
         header {
             background: rgba(11, 14, 20, 0.95);
             border-bottom: 1px solid var(--border);
@@ -32,7 +31,6 @@
         }
         .logo { font-size: 26px; font-weight: 800; color: var(--primary); letter-spacing: 1px; text-decoration: none; }
         .logo span { color: #fff; }
-        .nav-actions { display: flex; gap: 12px; align-items: center; }
         .admin-btn {
             background: var(--card-bg);
             color: var(--text-main);
@@ -45,7 +43,6 @@
         }
         .admin-btn:hover { border-color: var(--primary); color: var(--primary); }
 
-        /* Search & Filter */
         .hero {
             padding: 35px 5% 20px;
             text-align: center;
@@ -53,12 +50,7 @@
         }
         .hero h1 { font-size: 28px; margin-bottom: 8px; }
         .hero p { color: var(--text-muted); font-size: 15px; margin-bottom: 20px; }
-        .search-box {
-            max-width: 550px;
-            margin: 0 auto 20px;
-            display: flex;
-            gap: 8px;
-        }
+        .search-box { max-width: 550px; margin: 0 auto 20px; display: flex; gap: 8px; }
         .search-box input {
             flex: 1;
             padding: 12px 16px;
@@ -83,7 +75,6 @@
         }
         .cat-btn.active, .cat-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-        /* Ad Banner Slot */
         .ad-banner {
             max-width: 1100px;
             margin: 15px auto;
@@ -97,7 +88,6 @@
         .ad-banner small { color: var(--accent); font-weight: bold; display: block; font-size: 11px; text-transform: uppercase; }
         .ad-banner p { font-size: 14px; color: #e5e7eb; margin-top: 3px; }
 
-        /* Movie Grid */
         .container { max-width: 1200px; margin: 20px auto 50px; padding: 0 5%; }
         .movie-grid {
             display: grid;
@@ -140,11 +130,9 @@
             font-weight: 600;
             font-size: 14px;
             cursor: pointer;
-            transition: 0.2s;
         }
         .dl-btn:hover { background: var(--primary-hover); }
 
-        /* Modals */
         .modal {
             display: none;
             position: fixed;
@@ -161,7 +149,7 @@
             border: 1px solid var(--border);
             border-radius: 12px;
             width: 100%;
-            max-width: 460px;
+            max-width: 440px;
             padding: 25px;
             text-align: center;
             position: relative;
@@ -169,12 +157,12 @@
         .admin-modal-content { max-width: 850px; text-align: left; max-height: 90vh; overflow-y: auto; }
         .close-btn {
             position: absolute;
-            top: 15px;
-            right: 18px;
+            top: 12px;
+            right: 16px;
             background: none;
             border: none;
             color: var(--text-muted);
-            font-size: 22px;
+            font-size: 24px;
             cursor: pointer;
         }
         .timer-circle {
@@ -217,7 +205,6 @@
             text-decoration: none;
         }
 
-        /* Admin Dashboard Styles */
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin: 18px 0; }
         .stat-card { background: #0f131a; border: 1px solid var(--border); padding: 15px; border-radius: 8px; }
         .stat-card span { font-size: 12px; color: var(--text-muted); }
@@ -235,7 +222,7 @@
             font-size: 14px;
             margin-bottom: 10px;
         }
-        .btn-save { background: #2563eb; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .btn-save { background: #2563eb; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; width: 100%; }
         .btn-add { background: var(--accent); color: #000; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 700; }
         .movie-list-item {
             display: flex;
@@ -255,28 +242,25 @@
 
 <header>
     <a href="#" class="logo">Bangla<span>Flix</span></a>
-    <div class="nav-actions">
-        <button class="admin-btn" onclick="openAdminLogin()">⚙️ আয়ের ড্যাশবোর্ড / অ্যাডমিন</button>
-    </div>
+    <button type="button" class="admin-btn" id="openAdminBtn">⚙️ আয়ের ড্যাশবোর্ড / অ্যাডমিন</button>
 </header>
 
 <section class="hero">
     <h1>নতুন সব বাংলা, বলিউড ও হলিউড মুভি</h1>
     <p>হাই-স্পিড ডিরেক্ট ডাউনলোড লিংক ও অনলাইন স্ট্রিমিং — সম্পূর্ণ ফ্রি!</p>
     <div class="search-box">
-        <input type="text" id="searchInput" placeholder="মুভির নাম লিখে খুঁজুন..." onkeyup="renderMovies()">
+        <input type="text" id="searchInput" placeholder="মুভির নাম লিখে খুঁজুন...">
     </div>
     <div class="categories">
-        <button class="cat-btn active" onclick="setCategory('All', this)">সব মুভি</button>
-        <button class="cat-btn" onclick="setCategory('বাংলা', this)">বাংলা</button>
-        <button class="cat-btn" onclick="setCategory('হিন্দি', this)">হিন্দি</button>
-        <button class="cat-btn" onclick="setCategory('ইংরেজি', this)">হলিউড</button>
-        <button class="cat-btn" onclick="setCategory('ওয়েব সিরিজ', this)">ওয়েব সিরিজ</button>
+        <button type="button" class="cat-btn active" data-cat="All">সব মুভি</button>
+        <button type="button" class="cat-btn" data-cat="বাংলা">বাংলা</button>
+        <button type="button" class="cat-btn" data-cat="হিন্দি">হিন্দি</button>
+        <button type="button" class="cat-btn" data-cat="ইংরেজি">হলিউড</button>
+        <button type="button" class="cat-btn" data-cat="ওয়েব সিরিজ">ওয়েব সিরিজ</button>
     </div>
 </section>
 
-<!-- Sponsored Ad Slot -->
-<div class="ad-banner" onclick="triggerAdClick()">
+<div class="ad-banner" id="topAdBanner">
     <small>Sponsored Advertisement</small>
     <p>🔥 হাই-স্পিড ভিপিএন ও ফ্রি মুভি স্ট্রিমিং অ্যাপ ডাউনলোড করতে এখানে ক্লিক করুন!</p>
 </div>
@@ -287,34 +271,42 @@
     </div>
 </div>
 
-<!-- Download & Monetization Verification Modal -->
+<!-- Custom Admin Login Modal -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <button type="button" class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+        <h3 style="margin-bottom: 10px; color: #f59e0b;">🔐 অ্যাডমিন লগইন</h3>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;">আয়ের ড্যাশবোর্ড খুলতে পাসওয়ার্ড দিন</p>
+        <input type="password" id="adminPassInput" class="form-control" placeholder="পাসওয়ার্ড লিখুন (Himel@123)">
+        <p id="loginErrorMsg" style="color: #ef4444; font-size: 13px; margin-bottom: 10px; display: none;">ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।</p>
+        <button type="button" class="btn-save" id="submitLoginBtn">লগইন করুন</button>
+    </div>
+</div>
+
+<!-- Download & Monetization Modal -->
 <div class="modal" id="downloadModal">
     <div class="modal-content">
-        <button class="close-btn" onclick="closeModal('downloadModal')">&times;</button>
+        <button type="button" class="close-btn" onclick="closeModal('downloadModal')">&times;</button>
         <h3 id="modalMovieTitle" style="margin-bottom: 6px;">মুভি ডাউনলোড</h3>
         <p style="font-size: 13px; color: var(--text-muted);">সার্ভার লিংক আনলক করতে নিচের ধাপটি সম্পন্ন করুন</p>
-
         <div class="timer-circle" id="timerDisplay">5</div>
-
-        <div class="step-box" id="adStepBox">
+        <div class="step-box">
             <p style="font-size: 13px; margin-bottom: 6px;">ধাপ ১: ডাউনলোড লিংক আনলক করতে স্পনসর বিজ্ঞাপনে ক্লিক করুন</p>
-            <button class="ad-action-btn" id="verifyAdBtn" onclick="verifyAdAndUnlock()">🔓 বিজ্ঞাপন দেখে লিংক আনলক করুন</button>
+            <button type="button" class="ad-action-btn" id="verifyAdBtn">🔓 বিজ্ঞাপন দেখে লিংক আনলক করুন</button>
         </div>
-
-        <a href="#" target="_blank" class="final-dl-btn" id="finalDownloadBtn" onclick="recordSuccessDownload()">⬇️ এখনই ডাউনলোড শুরু করুন</a>
+        <a href="#" target="_blank" class="final-dl-btn" id="finalDownloadBtn">⬇️ এখনই ডাউনলোড শুরু করুন</a>
     </div>
 </div>
 
 <!-- Admin Dashboard Modal -->
 <div class="modal" id="adminModal">
     <div class="modal-content admin-modal-content">
-        <button class="close-btn" onclick="closeModal('adminModal')">&times;</button>
-        <h2 style="color: #f59e0b;">BanglaFlix - আয়ের ড্যাশবোর্ড ও কন্ট্রোল প্যানেল <span class="sync-status" id="syncBadge">🟢 ক্লাউড সিঙ্ক চালু</span></h2>
+        <button type="button" class="close-btn" onclick="closeModal('adminModal')">&times;</button>
+        <h2 style="color: #f59e0b;">BanglaFlix - আয়ের ড্যাশবোর্ড <span class="sync-status" id="syncBadge">🟢 ক্লাউড সিঙ্ক চালু</span></h2>
 
-        <!-- Stats -->
         <div class="stats-grid">
             <div class="stat-card">
-                <span>মোট বিজ্ঞাপন ভিউ / ক্লিক</span>
+                <span>মোট বিজ্ঞাপন ক্লিক</span>
                 <h3 id="statAdClicks">0</h3>
             </div>
             <div class="stat-card">
@@ -327,12 +319,11 @@
             </div>
         </div>
 
-        <!-- Monetization Settings -->
         <div class="form-section">
-            <h4>💰 বিজ্ঞাপন নেটওয়ার্ক ও মনিটাইজেশন সেটিংস (সারা বিশ্বে লাইভ আপডেট হবে)</h4>
+            <h4>💰 বিজ্ঞাপন নেটওয়ার্ক ও মনিটাইজেশন সেটিংস</h4>
             <div class="form-grid">
                 <div>
-                    <label style="font-size:12px; color:#9ca3af;">Direct Smart-Link URL (Adsterra / Monetag / ShrinkMe)</label>
+                    <label style="font-size:12px; color:#9ca3af;">Direct Smart-Link URL (Adsterra / Monetag)</label>
                     <input type="url" id="adLinkInput" class="form-control" placeholder="https://your-ad-network-link.com">
                 </div>
                 <div>
@@ -340,15 +331,341 @@
                     <input type="number" step="0.01" id="cpmRateInput" class="form-control" placeholder="1.50">
                 </div>
             </div>
-            <button class="btn-save" onclick="saveMonetizationSettings()">সেটিংস সেভ করুন</button>
+            <button type="button" class="btn-save" id="saveSettingsBtn">সেটিংস সেভ করুন</button>
         </div>
 
-        <!-- Add New Movie -->
         <div class="form-section">
-            <h4>🎬 নতুন মুভি আপলোড / যুক্ত করুন (সব ভিজিটর সাথে সাথে দেখবে)</h4>
+            <h4>🎬 নতুন মুভি যুক্ত করুন (সব ভিজিটর সাথে সাথে দেখবে)</h4>
             <div class="form-grid">
                 <input type="text" id="mTitle" class="form-control" placeholder="মুভির নাম (যেমন: তুফান ২০২৪)">
                 <select id="mCat" class="form-control">
                     <option value="বাংলা">বাংলা</option>
                     <option value="হিন্দি">হিন্দি</option>
-                    <option value
+                    <option value="ইংরেজি">হলিউড (ইংরেজি)</option>
+                    <option value="ওয়েব সিরিজ">ওয়েব সিরিজ</option>
+                </select>
+                <input type="text" id="mQuality" class="form-control" placeholder="সাইজ ও কোয়ালিটি (যেমন: 1.2 GB • 1080p)">
+                <input type="url" id="mPoster" class="form-control" placeholder="পোস্টার ছবির লিংক (URL)">
+            </div>
+            <input type="url" id="mLink" class="form-control" placeholder="মুভি ডাউনলোড লিংক (Google Drive / TeraBox / ShrinkMe)">
+            <button type="button" class="btn-add" id="addMovieBtn">+ মুভি যুক্ত করুন</button>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-section">
+                <h4>📋 তালিকাভুক্ত মুভিসমূহ</h4>
+                <div id="adminMovieList" style="max-height: 200px; overflow-y: auto;"></div>
+            </div>
+            <div class="form-section">
+                <h4>🔐 অ্যাডমিন পাসওয়ার্ড পরিবর্তন</h4>
+                <input type="password" id="newAdminPass" class="form-control" placeholder="নতুন পাসওয়ার্ড লিখুন">
+                <button type="button" class="btn-save" id="changePassBtn">পাসওয়ার্ড আপডেট করুন</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 BanglaFlix. সর্বস্বত্ব সংরক্ষিত।</p>
+</footer>
+
+<script>
+    const DB_URL = "https://banglaflix-673c1-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+    const defaultMovies = [
+        {
+            id: "m1",
+            title: "প্রিয়তমা (Priyotoma)",
+            category: "বাংলা",
+            quality: "1.1 GB • 1080p WEB-DL",
+            poster: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=500&q=80",
+            link: "https://drive.google.com"
+        },
+        {
+            id: "m2",
+            title: "জাওয়ান (Jawan)",
+            category: "হিন্দি",
+            quality: "1.8 GB • 1080p BluRay",
+            poster: "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&w=500&q=80",
+            link: "https://drive.google.com"
+        },
+        {
+            id: "m3",
+            title: "ইনসেপশন (Inception)",
+            category: "ইংরেজি",
+            quality: "1.5 GB • 1080p Dual Audio",
+            poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80",
+            link: "https://drive.google.com"
+        },
+        {
+            id: "m4",
+            title: "মহানগর (Mohanagar)",
+            category: "ওয়েব সিরিজ",
+            quality: "2.2 GB • All Episodes",
+            poster: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=500&q=80",
+            link: "https://drive.google.com"
+        }
+    ];
+
+    let appData = {
+        movies: [...defaultMovies],
+        adLink: "https://www.google.com",
+        cpmRate: 1.50,
+        adClicks: 0,
+        downloads: 0,
+        adminPass: "Himel@123"
+    };
+
+    let currentCategory = 'All';
+    let selectedMovie = null;
+    let timerInterval = null;
+    let timerDone = false;
+    let adClicked = false;
+
+    function closeModal(id) {
+        document.getElementById(id).style.display = 'none';
+        if (id === 'downloadModal') clearInterval(timerInterval);
+    }
+
+    async function loadCloudData() {
+        renderMovies();
+        try {
+            const res = await fetch(`${DB_URL}/banglaflixData.json`);
+            if (!res.ok) throw new Error("Network response error");
+            const data = await res.json();
+            if (data) {
+                appData.adLink = data.adLink || "https://www.google.com";
+                appData.cpmRate = data.cpmRate !== undefined ? data.cpmRate : 1.50;
+                appData.adClicks = data.adClicks || 0;
+                appData.downloads = data.downloads || 0;
+                appData.adminPass = data.adminPass || "Himel@123";
+                
+                if (data.movies && Array.isArray(data.movies)) {
+                    appData.movies = data.movies;
+                } else if (data.movies && typeof data.movies === 'object') {
+                    appData.movies = Object.values(data.movies);
+                }
+                renderMovies();
+            } else {
+                await saveCloudData();
+            }
+        } catch (err) {
+            console.error("Cloud sync notice:", err);
+        }
+    }
+
+    async function saveCloudData() {
+        try {
+            await fetch(`${DB_URL}/banglaflixData.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(appData)
+            });
+        } catch (err) {
+            console.error("Cloud save error:", err);
+        }
+    }
+
+    function renderMovies() {
+        const grid = document.getElementById('movieGrid');
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        grid.innerHTML = '';
+
+        const filtered = appData.movies.filter(m => {
+            if (!m) return false;
+            const matchCat = currentCategory === 'All' || m.category === currentCategory;
+            const matchSearch = m.title.toLowerCase().includes(query);
+            return matchCat && matchSearch;
+        });
+
+        if (filtered.length === 0) {
+            grid.innerHTML = '<p style="text-align:center; grid-column:1/-1; color:#9ca3af;">কোনো মুভি পাওয়া যায়নি।</p>';
+            return;
+        }
+
+        filtered.forEach(movie => {
+            const card = document.createElement('div');
+            card.className = 'movie-card';
+            card.innerHTML = `
+                <div class="poster-wrap">
+                    <span class="badge">${movie.category}</span>
+                    <img src="${movie.poster}" alt="${movie.title}" onerror="this.src='https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=500&q=80'">
+                </div>
+                <div class="movie-info">
+                    <div>
+                        <div class="movie-title">${movie.title}</div>
+                        <div class="movie-meta">${movie.quality}</div>
+                    </div>
+                    <button type="button" class="dl-btn" onclick="openDownloadModal('${movie.id}')">⬇️ ডাউনলোড / দেখুন</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function openDownloadModal(movieId) {
+        selectedMovie = appData.movies.find(m => String(m.id) === String(movieId));
+        if (!selectedMovie) return;
+
+        document.getElementById('modalMovieTitle').innerText = selectedMovie.title;
+        document.getElementById('finalDownloadBtn').href = selectedMovie.link;
+        document.getElementById('finalDownloadBtn').style.display = 'none';
+        const verifyBtn = document.getElementById('verifyAdBtn');
+        verifyBtn.innerText = '🔓 বিজ্ঞাপন দেখে লিংক আনলক করুন';
+        verifyBtn.style.background = '#f59e0b';
+
+        timerDone = false;
+        adClicked = false;
+        let timeLeft = 5;
+        document.getElementById('timerDisplay').innerText = timeLeft;
+        document.getElementById('downloadModal').style.display = 'flex';
+
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timerDisplay').innerText = timeLeft > 0 ? timeLeft : '✓';
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timerDone = true;
+                if (adClicked) document.getElementById('finalDownloadBtn').style.display = 'block';
+            }
+        }, 1000);
+    }
+
+    function updateAdminUI() {
+        document.getElementById('statAdClicks').innerText = appData.adClicks;
+        document.getElementById('statDownloads').innerText = appData.downloads;
+        document.getElementById('statEarnings').innerText = '৳ ' + (appData.downloads * appData.cpmRate).toFixed(2);
+        document.getElementById('adLinkInput').value = appData.adLink;
+        document.getElementById('cpmRateInput').value = appData.cpmRate;
+
+        const list = document.getElementById('adminMovieList');
+        list.innerHTML = '';
+        appData.movies.forEach((m, index) => {
+            if (!m) return;
+            const item = document.createElement('div');
+            item.className = 'movie-list-item';
+            item.innerHTML = `
+                <span>${m.title} (${m.category})</span>
+                <button type="button" class="btn-del" onclick="deleteMovie(${index})">মুছুন</button>
+            `;
+            list.appendChild(item);
+        });
+    }
+
+    async function deleteMovie(index) {
+        if (confirm("আপনি কি এই মুভিটি মুছে ফেলতে চান?")) {
+            appData.movies.splice(index, 1);
+            await saveCloudData();
+            renderMovies();
+            updateAdminUI();
+        }
+    }
+
+    // Event Listeners
+    document.getElementById('openAdminBtn').addEventListener('click', () => {
+        document.getElementById('adminPassInput').value = '';
+        document.getElementById('loginErrorMsg').style.display = 'none';
+        document.getElementById('loginModal').style.display = 'flex';
+    });
+
+    document.getElementById('submitLoginBtn').addEventListener('click', () => {
+        const entered = document.getElementById('adminPassInput').value;
+        if (entered === appData.adminPass) {
+            closeModal('loginModal');
+            updateAdminUI();
+            document.getElementById('adminModal').style.display = 'flex';
+        } else {
+            document.getElementById('loginErrorMsg').style.display = 'block';
+        }
+    });
+
+    document.getElementById('searchInput').addEventListener('keyup', renderMovies);
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            currentCategory = btn.getAttribute('data-cat');
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderMovies();
+        });
+    });
+
+    document.getElementById('topAdBanner').addEventListener('click', () => {
+        appData.adClicks++;
+        saveCloudData();
+        window.open(appData.adLink, '_blank');
+    });
+
+    document.getElementById('verifyAdBtn').addEventListener('click', () => {
+        adClicked = true;
+        appData.adClicks++;
+        saveCloudData();
+        window.open(appData.adLink, '_blank');
+        const btn = document.getElementById('verifyAdBtn');
+        btn.innerText = '✅ বিজ্ঞাপন ভেরিফাই হয়েছে!';
+        btn.style.background = '#10b981';
+        if (timerDone) document.getElementById('finalDownloadBtn').style.display = 'block';
+    });
+
+    document.getElementById('finalDownloadBtn').addEventListener('click', () => {
+        appData.downloads++;
+        saveCloudData();
+    });
+
+    document.getElementById('saveSettingsBtn').addEventListener('click', async () => {
+        const newAd = document.getElementById('adLinkInput').value.trim();
+        const newRate = parseFloat(document.getElementById('cpmRateInput').value);
+        if (newAd) appData.adLink = newAd;
+        if (!isNaN(newRate)) appData.cpmRate = newRate;
+        await saveCloudData();
+        updateAdminUI();
+        alert("মনিটাইজেশন সেটিংস সেভ হয়েছে!");
+    });
+
+    document.getElementById('addMovieBtn').addEventListener('click', async () => {
+        const title = document.getElementById('mTitle').value.trim();
+        const category = document.getElementById('mCat').value;
+        const quality = document.getElementById('mQuality').value.trim() || "1.0 GB • 1080p HD";
+        const poster = document.getElementById('mPoster').value.trim() || "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=500&q=80";
+        const link = document.getElementById('mLink').value.trim();
+
+        if (!title || !link) {
+            alert("অনুগ্রহ করে মুভির নাম এবং ডাউনলোড লিংক দিন!");
+            return;
+        }
+
+        const btn = document.getElementById('addMovieBtn');
+        btn.innerText = "আপলোড হচ্ছে...";
+        btn.disabled = true;
+
+        appData.movies.unshift({ id: "m_" + Date.now(), title, category, quality, poster, link });
+        await saveCloudData();
+        renderMovies();
+        updateAdminUI();
+
+        document.getElementById('mTitle').value = '';
+        document.getElementById('mQuality').value = '';
+        document.getElementById('mPoster').value = '';
+        document.getElementById('mLink').value = '';
+        btn.innerText = "+ মুভি যুক্ত করুন";
+        btn.disabled = false;
+        alert("নতুন মুভি সফলভাবে যুক্ত হয়েছে!");
+    });
+
+    document.getElementById('changePassBtn').addEventListener('click', async () => {
+        const newP = document.getElementById('newAdminPass').value.trim();
+        if (newP.length < 4) {
+            alert("পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে!");
+            return;
+        }
+        appData.adminPass = newP;
+        await saveCloudData();
+        document.getElementById('newAdminPass').value = '';
+        alert("অ্যাডমিন পাসওয়ার্ড পরিবর্তিত হয়েছে!");
+    });
+
+    loadCloudData();
+</script>
+</body>
+</html>
