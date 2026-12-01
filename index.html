@@ -16,11 +16,8 @@
             --success: #10b981;
             --warning: #f59e0b;
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
-
-        /* Header */
         header {
             background: rgba(11, 14, 20, 0.95);
             border-bottom: 1px solid var(--border);
@@ -31,13 +28,9 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            backdrop-filter: blur(10px);
         }
-
         .logo { font-size: 26px; font-weight: 800; color: var(--primary); letter-spacing: 1px; text-decoration: none; }
         .logo span { color: #fff; }
-
-        .nav-actions { display: flex; gap: 12px; align-items: center; }
         .admin-btn {
             background: var(--card-bg);
             color: var(--text-muted);
@@ -46,235 +39,42 @@
             border-radius: 6px;
             cursor: pointer;
             font-size: 13px;
-            transition: 0.2s;
         }
         .admin-btn:hover { color: #fff; border-color: var(--primary); }
-
-        /* Search & Filter */
-        .hero-bar {
-            padding: 25px 5% 15px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .search-box {
-            flex: 1;
-            min-width: 260px;
-            max-width: 450px;
-            position: relative;
-        }
-        .search-box input {
-            width: 100%;
-            padding: 11px 16px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: var(--card-bg);
-            color: #fff;
-            font-size: 15px;
-            outline: none;
-        }
-        .search-box input:focus { border-color: var(--primary); }
-
+        .hero-bar { padding: 25px 5% 15px; display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-between; align-items: center; }
+        .search-box { flex: 1; min-width: 260px; max-width: 450px; }
+        .search-box input { width: 100%; padding: 11px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-bg); color: #fff; font-size: 15px; outline: none; }
         .categories { display: flex; gap: 8px; flex-wrap: wrap; }
-        .cat-btn {
-            background: var(--card-bg);
-            color: var(--text-muted);
-            border: 1px solid var(--border);
-            padding: 7px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 13px;
-            transition: 0.2s;
-        }
-        .cat-btn.active, .cat-btn:hover {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-        }
-
-        /* Ad Banner Slot */
-        .ad-banner {
-            margin: 10px 5% 20px;
-            background: linear-gradient(90deg, #1a1f2c, #23293a);
-            border: 1px dashed #3b4458;
-            border-radius: 8px;
-            padding: 14px;
-            text-align: center;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .ad-banner:hover { border-color: var(--warning); }
+        .cat-btn { background: var(--card-bg); color: var(--text-muted); border: 1px solid var(--border); padding: 7px 14px; border-radius: 20px; cursor: pointer; font-size: 13px; }
+        .cat-btn.active, .cat-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .ad-banner { margin: 10px 5% 20px; background: linear-gradient(90deg, #1a1f2c, #23293a); border: 1px dashed #3b4458; border-radius: 8px; padding: 14px; text-align: center; cursor: pointer; }
         .ad-tag { font-size: 10px; color: var(--warning); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 4px; }
         .ad-text { font-size: 14px; font-weight: 600; color: #e2e8f0; }
-
-        /* Movie Grid */
         .container { padding: 10px 5% 50px; }
-        .movie-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-            gap: 20px;
-        }
-
-        .movie-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            overflow: hidden;
-            transition: transform 0.25s, box-shadow 0.25s;
-            display: flex;
-            flex-direction: column;
-        }
-        .movie-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-            border-color: #374151;
-        }
-
+        .movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px; }
+        .movie-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
         .poster-wrap { position: relative; width: 100%; height: 290px; background: #1f2633; }
         .poster-wrap img { width: 100%; height: 100%; object-fit: cover; }
-        .badge {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: var(--primary);
-            color: #fff;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 4px;
-        }
-
+        .badge { position: absolute; top: 10px; left: 10px; background: var(--primary); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
         .movie-info { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
         .movie-title { font-size: 16px; font-weight: 700; margin-bottom: 5px; color: #fff; }
         .movie-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; }
-
-        .dl-btn {
-            width: 100%;
-            background: var(--primary);
-            color: #fff;
-            border: none;
-            padding: 10px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 14px;
-            cursor: pointer;
-            transition: 0.2s;
-            text-align: center;
-        }
+        .dl-btn { width: 100%; background: var(--primary); color: #fff; border: none; padding: 10px; border-radius: 6px; font-weight: 600; font-size: 14px; cursor: pointer; text-align: center; }
         .dl-btn:hover { background: var(--primary-hover); }
-
-        /* Modals */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.82);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
-        }
-
-        .modal-box {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            width: 100%;
-            max-width: 440px;
-            padding: 24px;
-            position: relative;
-            text-align: center;
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 12px;
-            right: 15px;
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-size: 22px;
-            cursor: pointer;
-        }
-
-        .step-circle {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            border: 3px solid var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            font-weight: 800;
-            margin: 15px auto;
-            color: #fff;
-        }
-
-        .ad-unlock-btn {
-            background: var(--warning);
-            color: #000;
-            font-weight: 700;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 8px;
-            width: 100%;
-            font-size: 15px;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-
-        .final-dl-btn {
-            display: none;
-            background: var(--success);
-            color: #fff;
-            font-weight: 700;
-            text-decoration: none;
-            padding: 12px 20px;
-            border-radius: 8px;
-            width: 100%;
-            font-size: 15px;
-            margin-top: 10px;
-        }
-
-        /* Admin Dashboard */
-        #adminPanel {
-            display: none;
-            background: #10141d;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            margin: 20px 5%;
-            padding: 24px;
-        }
-
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); z-index: 1000; justify-content: center; align-items: center; padding: 15px; }
+        .modal-box { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; width: 100%; max-width: 440px; padding: 24px; position: relative; text-align: center; }
+        .close-modal { position: absolute; top: 12px; right: 15px; background: none; border: none; color: var(--text-muted); font-size: 22px; cursor: pointer; }
+        .step-circle { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--primary); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; margin: 15px auto; color: #fff; }
+        .ad-unlock-btn { background: var(--warning); color: #000; font-weight: 700; border: none; padding: 12px 20px; border-radius: 8px; width: 100%; font-size: 15px; cursor: pointer; margin-top: 10px; }
+        .final-dl-btn { display: none; background: var(--success); color: #fff; font-weight: 700; text-decoration: none; padding: 12px 20px; border-radius: 8px; width: 100%; font-size: 15px; margin-top: 10px; }
+        #adminPanel { display: none; background: #10141d; border: 1px solid var(--border); border-radius: 12px; margin: 20px 5%; padding: 24px; }
         .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 25px; }
-        .stat-card { background: var(--card-bg); padding: 16px; border-radius: 8px; border: 1px solid var(--border); }
-        .stat-val { font-size: 24px; font-weight: 800; color: var(--success); margin-top: 5px; }
-
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 20px; }
         .form-section { background: var(--card-bg); padding: 18px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 20px; }
-        .form-section h4 { margin-bottom: 12px; color: #e2e8f0; }
-
-        .form-control {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 10px;
-            background: #0b0e14;
-            border: 1px solid var(--border);
-            color: #fff;
-            border-radius: 6px;
-        }
-
+        .form-control { width: 100%; padding: 10px; margin-bottom: 10px; background: #0b0e14; border: 1px solid var(--border); color: #fff; border-radius: 6px; }
         .btn-save { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; width: 100%; }
         .btn-add { background: var(--success); color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
         .btn-del { background: #dc2626; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
-
         .admin-movie-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid var(--border); }
-
         footer { text-align: center; padding: 25px; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--border); }
     </style>
 </head>
@@ -282,129 +82,74 @@
 
     <header>
         <a href="#" class="logo">Bangla<span>Flix</span></a>
-        <div class="nav-actions">
-            <button class="admin-btn" id="openAdminBtn">⚙️ অ্যাডমিন ড্যাশবোর্ড</button>
-        </div>
+        <button class="admin-btn" onclick="openLogin()">⚙️ অ্যাডমিন ড্যাশবোর্ড</button>
     </header>
 
-    <!-- Admin Dashboard -->
     <section id="adminPanel">
         <div class="admin-header">
-            <h3>📊 অ্যাডমিন ও মনিটাইজেশন ড্যাশবোর্ড</h3>
-            <button class="btn-del" id="closeAdminBtn">ড্যাশবোর্ড বন্ধ করুন</button>
+            <h3>📊 অ্যাডমিন ড্যাশবোর্ড</h3>
+            <button class="btn-del" onclick="document.getElementById('adminPanel').style.display='none'">বন্ধ করুন</button>
         </div>
-
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div>মোট মুভি</div>
-                <div class="stat-val" id="statMovies">0</div>
-            </div>
-            <div class="stat-card">
-                <div>মোট বিজ্ঞাপন ক্লিক</div>
-                <div class="stat-val" id="statClicks">0</div>
-            </div>
-            <div class="stat-card">
-                <div>সফল ডাউনলোড</div>
-                <div class="stat-val" id="statDownloads">0</div>
-            </div>
-            <div class="stat-card">
-                <div>আনুমানিক মোট আয় (BDT)</div>
-                <div class="stat-val" id="statRevenue">৳ 0.00</div>
-            </div>
-        </div>
-
         <div class="form-section">
-            <h4>💰 মনিটাইজেশন সেটিংস (সব ভিজিটরের জন্য সেভ হবে)</h4>
-            <div class="form-grid">
-                <div>
-                    <label style="font-size:12px; color:#9ca3af;">Direct Smart-Link URL (Adsterra / Monetag)</label>
-                    <input type="text" id="adLinkInput" class="form-control" placeholder="https://...">
-                </div>
-                <div>
-                    <label style="font-size:12px; color:#9ca3af;">প্রতি ডাউনলোডে আনুমানিক আয় (টাকায়)</label>
-                    <input type="number" step="0.1" id="cpmInput" class="form-control" value="1.5">
-                </div>
-            </div>
-            <button type="button" class="btn-save" id="saveMonetizationBtn">সেটিংস সেভ করুন</button>
-        </div>
-
-        <div class="form-section">
-            <h4>🎬 নতুন মুভি যুক্ত করুন (সব ভিজিটর সাথে সাথে দেখবে)</h4>
-            <div class="form-grid">
-                <input type="text" id="mTitle" class="form-control" placeholder="মুভির নাম (যেমন: তুফান ২০২৪)">
-                <select id="mCategory" class="form-control">
-                    <option value="বাংলা">বাংলা</option>
-                    <option value="হিন্দি">হিন্দি</option>
-                    <option value="ইংরেজি">ইংরেজি</option>
-                    <option value="ওয়েব সিরিজ">ওয়েব সিরিজ</option>
-                </select>
-                <input type="text" id="mQuality" class="form-control" placeholder="সাইজ ও কোয়ালিটি (যেমন: 1.2 GB • 1080p)">
-            </div>
+            <h4>🎬 নতুন মুভি যুক্ত করুন</h4>
+            <input type="text" id="mTitle" class="form-control" placeholder="মুভির নাম">
+            <select id="mCategory" class="form-control">
+                <option value="বাংলা">বাংলা</option>
+                <option value="হিন্দি">হিন্দি</option>
+                <option value="ইংরেজি">ইংরেজি</option>
+                <option value="ওয়েব সিরিজ">ওয়েব সিরিজ</option>
+            </select>
+            <input type="text" id="mQuality" class="form-control" placeholder="সাইজ ও কোয়ালিটি (যেমন: 107 MB • 720P)">
             <input type="text" id="mPoster" class="form-control" placeholder="পোস্টার ছবির লিংক (URL)">
-            <input type="text" id="mLink" class="form-control" placeholder="মুভি ডাউনলোড লিংক (Google Drive / TeraBox / ShrinkMe)">
-            <button type="button" class="btn-add" id="addMovieBtn">+ মুভি যুক্ত করুন</button>
+            <input type="text" id="mLink" class="form-control" placeholder="Google Drive ডাউনলোড লিংক">
+            <button type="button" class="btn-add" onclick="addMovie()">+ মুভি যুক্ত করুন</button>
         </div>
-
-        <div class="form-grid">
-            <div class="form-section">
-                <h4>📋 তালিকাভুক্ত মুভিসমূহ</h4>
-                <div id="adminMovieList" style="max-height: 200px; overflow-y: auto;"></div>
-            </div>
-            <div class="form-section">
-                <h4>🔐 অ্যাডমিন পাসওয়ার্ড পরিবর্তন</h4>
-                <input type="password" id="newAdminPass" class="form-control" placeholder="নতুন পাসওয়ার্ড লিখুন">
-                <button type="button" class="btn-save" id="changePassBtn">পাসওয়ার্ড আপডেট করুন</button>
-            </div>
+        <div class="form-section">
+            <h4>📋 তালিকাভুক্ত মুভিসমূহ</h4>
+            <div id="adminMovieList"></div>
         </div>
     </section>
 
-    <!-- Search & Filter -->
     <div class="hero-bar">
         <div class="search-box">
-            <input type="text" id="searchInput" placeholder="মুভি বা ওয়েব সিরিজ খুঁজুন...">
+            <input type="text" id="searchInput" onkeyup="renderMovies()" placeholder="মুভি বা ওয়েব সিরিজ খুঁজুন...">
         </div>
         <div class="categories">
-            <button class="cat-btn active" data-cat="All">সবগুলো</button>
-            <button class="cat-btn" data-cat="বাংলা">বাংলা</button>
-            <button class="cat-btn" data-cat="হিন্দি">হিন্দি</button>
-            <button class="cat-btn" data-cat="ইংরেজি">ইংরেজি</button>
-            <button class="cat-btn" data-cat="ওয়েব সিরিজ">ওয়েব সিরিজ</button>
+            <button class="cat-btn active" onclick="filterCat('All', this)">সবগুলো</button>
+            <button class="cat-btn" onclick="filterCat('বাংলা', this)">বাংলা</button>
+            <button class="cat-btn" onclick="filterCat('হিন্দি', this)">হিন্দি</button>
+            <button class="cat-btn" onclick="filterCat('ইংরেজি', this)">ইংরেজি</button>
+            <button class="cat-btn" onclick="filterCat('ওয়েব সিরিজ', this)">ওয়েব সিরিজ</button>
         </div>
     </div>
 
-    <!-- Top Ad Banner -->
-    <div class="ad-banner" id="topAdBanner">
+    <div class="ad-banner" onclick="window.open(AD_LINK, '_blank')">
         <span class="ad-tag">Sponsored Advertisement</span>
         <div class="ad-text">🔥 হাই-স্পিড ভিপিএন ও ফ্রি মুভি স্ট্রিমিং অ্যাপ ডাউনলোড করতে এখানে ক্লিক করুন!</div>
     </div>
 
-    <!-- Movie Grid -->
     <div class="container">
         <div class="movie-grid" id="movieGrid"></div>
     </div>
 
-    <!-- Download & Ad Unlock Modal -->
     <div class="modal-overlay" id="downloadModal">
         <div class="modal-box">
-            <button class="close-modal" id="closeDlModal">&times;</button>
+            <button class="close-modal" onclick="closeDl()">&times;</button>
             <h3 id="modalMovieTitle">মুভি ডাউনলোড</h3>
             <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">সার্ভার লিংক আনলক করতে নিচের ধাপটি সম্পন্ন করুন</p>
-            
             <div class="step-circle" id="timerCircle">5</div>
-            <p id="stepInstruction" style="font-size: 14px; margin-bottom: 12px;">ডাউনলোড লিংক প্রস্তুত হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</p>
-
-            <button class="ad-unlock-btn" id="unlockAdBtn" style="display: none;">👉 বিজ্ঞাপন দেখে লিংক আনলক করুন</button>
+            <p id="stepInstruction" style="font-size: 14px; margin-bottom: 12px;">অনুগ্রহ করে ৫ সেকেন্ড অপেক্ষা করুন...</p>
+            <button class="ad-unlock-btn" id="unlockAdBtn" style="display: none;" onclick="unlockLink()">👉 বিজ্ঞাপন দেখে লিংক আনলক করুন</button>
             <a href="#" target="_blank" class="final-dl-btn" id="finalDownloadLink">⬇️ ডাউনলোড শুরু করুন</a>
         </div>
     </div>
 
-    <!-- Admin Login Modal -->
     <div class="modal-overlay" id="loginModal">
         <div class="modal-box">
-            <button class="close-modal" id="closeLoginModal">&times;</button>
+            <button class="close-modal" onclick="document.getElementById('loginModal').style.display='none'">&times;</button>
             <h3 style="margin-bottom: 15px;">🔐 অ্যাডমিন লগইন</h3>
             <input type="password" id="loginPassInput" class="form-control" placeholder="পাসওয়ার্ড লিখুন">
-            <button class="btn-save" id="submitLoginBtn">লগইন করুন</button>
+            <button class="btn-save" onclick="checkLogin()">লগইন করুন</button>
         </div>
     </div>
 
@@ -413,9 +158,10 @@
     </footer>
 
     <script>
-        const DB_URL = "https://banglaflix-673c1-default-rtdb.asia-southeast1.firebasedatabase.app";
+        const AD_LINK = "https://asiafilm.org/4/cfc39039ae528aa89386710b5f73f9";
+        const ADMIN_PASS = "Himel@123";
 
-        const defaultMovies = [
+        let movies = [
             {
                 id: "m1",
                 title: "Mahindragiri vaaraahi",
@@ -426,267 +172,123 @@
             }
         ];
 
-        let appData = {
-            movies: [...defaultMovies],
-            adLink: "https://asiafilm.org/4/cfc39039ae528aa89386710b5f73f9",
-            cpmRate: 1.50,
-            adClicks: 0,
-            downloads: 0,
-            adminPass: "Himel@123"
-        };
-
-        let currentCategory = 'All';
-        let selectedMovie = null;
-        let timerInterval = null;
-        let timerDone = false;
-        let adClicked = false;
-
-        function closeModal(id) {
-            document.getElementById(id).style.display = 'none';
-            if (id === 'downloadModal') clearInterval(timerInterval);
-        }
-
-        async function loadCloudData() {
-            renderMovies();
-            try {
-                const res = await fetch(`${DB_URL}/banglaflixData.json`);
-                if (!res.ok) throw new Error("Network response error");
-                const data = await res.json();
-                if (data) {
-                    appData = {
-                        movies: Array.isArray(data.movies) && data.movies.length > 0 ? data.movies : [...defaultMovies],
-                        adLink: data.adLink || "https://asiafilm.org/4/cfc39039ae528aa89386710b5f73f9",
-                        cpmRate: data.cpmRate !== undefined ? Number(data.cpmRate) : 1.50,
-                        adClicks: data.adClicks || 0,
-                        downloads: data.downloads || 0,
-                        adminPass: data.adminPass || "Himel@123"
-                    };
-                    renderMovies();
-                    updateAdminUI();
-                } else {
-                    await syncCloudData();
-                }
-            } catch (err) {
-                console.warn("Cloud sync fallback active:", err);
-            }
-        }
-
-        async function syncCloudData() {
-            try {
-                await fetch(`${DB_URL}/banglaflixData.json`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(appData)
-                });
-            } catch (err) {
-                console.error("Failed to save to cloud:", err);
-            }
-        }
+        let currentCat = 'All';
+        let activeMovie = null;
+        let timer = null;
 
         function renderMovies() {
             const grid = document.getElementById('movieGrid');
-            const query = document.getElementById('searchInput').value.toLowerCase();
+            const q = document.getElementById('searchInput').value.toLowerCase();
             grid.innerHTML = '';
 
-            const filtered = appData.movies.filter(m => {
-                const matchCat = currentCategory === 'All' || m.category === currentCategory;
-                const matchSearch = m.title.toLowerCase().includes(query);
-                return matchCat && matchSearch;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '<p style="color:#9ca3af; grid-column: 1/-1; text-align:center; padding: 40px;">কোনো মুভি পাওয়া যায়নি।</p>';
-                return;
-            }
-
-            filtered.forEach(movie => {
-                const card = document.createElement('div');
-                card.className = 'movie-card';
-                card.innerHTML = `
-                    <div class="poster-wrap">
-                        <span class="badge">${movie.category}</span>
-                        <img src="${movie.poster}" alt="${movie.title}" onerror="this.src='https://via.placeholder.com/300x450/151a24/ffffff?text=No+Poster'">
-                    </div>
-                    <div class="movie-info">
-                        <div>
-                            <div class="movie-title">${movie.title}</div>
-                            <div class="movie-meta">${movie.quality}</div>
+            const list = movies.filter(m => (currentCat === 'All' || m.category === currentCat) && m.title.toLowerCase().includes(q));
+            list.forEach(m => {
+                grid.innerHTML += `
+                    <div class="movie-card">
+                        <div class="poster-wrap">
+                            <span class="badge">${m.category}</span>
+                            <img src="${m.poster}" alt="${m.title}" onerror="this.src='https://via.placeholder.com/300x450/151a24/ffffff?text=BanglaFlix'">
                         </div>
-                        <button class="dl-btn" data-id="${movie.id}">⬇️ ডাউনলোড / দেখুন</button>
+                        <div class="movie-info">
+                            <div>
+                                <div class="movie-title">${m.title}</div>
+                                <div class="movie-meta">${m.quality}</div>
+                            </div>
+                            <button class="dl-btn" onclick="startDownload('${m.id}')">⬇️ ডাউনলোড / দেখুন</button>
+                        </div>
                     </div>
                 `;
-                grid.appendChild(card);
-            });
-
-            document.querySelectorAll('.dl-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    const id = e.currentTarget.getAttribute('data-id');
-                    openDownloadFlow(id);
-                });
             });
         }
 
-        function openDownloadFlow(movieId) {
-            selectedMovie = appData.movies.find(m => m.id === movieId);
-            if (!selectedMovie) return;
+        function filterCat(cat, btn) {
+            currentCat = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderMovies();
+        }
 
-            timerDone = false;
-            adClicked = false;
-            clearInterval(timerInterval);
-
-            document.getElementById('modalMovieTitle').innerText = selectedMovie.title;
+        function startDownload(id) {
+            activeMovie = movies.find(m => m.id === id);
+            if (!activeMovie) return;
+            clearInterval(timer);
+            document.getElementById('modalMovieTitle').innerText = activeMovie.title;
             document.getElementById('unlockAdBtn').style.display = 'none';
             document.getElementById('finalDownloadLink').style.display = 'none';
-            document.getElementById('stepInstruction').innerText = 'সার্ভার সংযোগ যাচাই হচ্ছে, অনুগ্রহ করে ৫ সেকেন্ড অপেক্ষা করুন...';
-
-            let count = 5;
+            document.getElementById('stepInstruction').innerText = 'অনুগ্রহ করে ৫ সেকেন্ড অপেক্ষা করুন...';
+            let sec = 5;
             const circle = document.getElementById('timerCircle');
-            circle.innerText = count;
-            circle.style.borderColor = 'var(--primary)';
-
+            circle.innerText = sec;
             document.getElementById('downloadModal').style.display = 'flex';
-
-            timerInterval = setInterval(() => {
-                count--;
-                circle.innerText = count;
-                if (count <= 0) {
-                    clearInterval(timerInterval);
-                    timerDone = true;
+            timer = setInterval(() => {
+                sec--;
+                circle.innerText = sec;
+                if (sec <= 0) {
+                    clearInterval(timer);
                     circle.innerText = '✓';
-                    circle.style.borderColor = 'var(--warning)';
-                    document.getElementById('stepInstruction').innerText = 'ধাপ ১: ডাউনলোড লিংক আনলক করতে স্পনসর বিজ্ঞাপনে ক্লিক করুন';
+                    document.getElementById('stepInstruction').innerText = 'ধাপ ১: ডাউনলোড লিংক আনলক করতে বিজ্ঞাপনে ক্লিক করুন';
                     document.getElementById('unlockAdBtn').style.display = 'block';
                 }
             }, 1000);
         }
 
-        document.getElementById('unlockAdBtn').addEventListener('click', () => {
-            window.open(appData.adLink, '_blank');
-            adClicked = true;
-            appData.adClicks++;
-            syncCloudData();
-            updateAdminUI();
-
+        function unlockLink() {
+            window.open(AD_LINK, '_blank');
             document.getElementById('unlockAdBtn').style.display = 'none';
-            document.getElementById('timerCircle').style.borderColor = 'var(--success)';
-            document.getElementById('stepInstruction').innerText = 'ধাপ ২: লিংক আনলক হয়েছে! নিচের বাটনে ক্লিক করে ডাউনলোড করুন';
+            document.getElementById('stepInstruction').innerText = 'ধাপ ২: লিংক আনলক হয়েছে! নিচের বাটনে ক্লিক করুন';
+            const dl = document.getElementById('finalDownloadLink');
+            dl.href = activeMovie.link;
+            dl.style.display = 'block';
+        }
 
-            const finalBtn = document.getElementById('finalDownloadLink');
-            finalBtn.href = selectedMovie.link;
-            finalBtn.style.display = 'block';
-        });
+        function closeDl() {
+            clearInterval(timer);
+            document.getElementById('downloadModal').style.display = 'none';
+        }
 
-        document.getElementById('finalDownloadLink').addEventListener('click', () => {
-            appData.downloads++;
-            syncCloudData();
-            updateAdminUI();
-        });
-
-        document.getElementById('topAdBanner').addEventListener('click', () => {
-            window.open(appData.adLink, '_blank');
-            appData.adClicks++;
-            syncCloudData();
-            updateAdminUI();
-        });
-
-        // Search & Category Filters
-        document.getElementById('searchInput').addEventListener('input', renderMovies);
-        document.querySelectorAll('.cat-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-                e.target.classList.add('active');
-                currentCategory = e.target.getAttribute('data-cat');
-                renderMovies();
-            });
-        });
-
-        // Admin Access & Logic
-        document.getElementById('openAdminBtn').addEventListener('click', () => {
+        function openLogin() {
             document.getElementById('loginPassInput').value = '';
             document.getElementById('loginModal').style.display = 'flex';
-        });
+        }
 
-        document.getElementById('submitLoginBtn').addEventListener('click', () => {
-            const pass = document.getElementById('loginPassInput').value;
-            if (pass === appData.adminPass) {
-                closeModal('loginModal');
+        function checkLogin() {
+            if (document.getElementById('loginPassInput').value === ADMIN_PASS) {
+                document.getElementById('loginModal').style.display = 'none';
                 document.getElementById('adminPanel').style.display = 'block';
-                updateAdminUI();
+                renderAdminList();
             } else {
-                alert('ভুল পাসওয়ার্ড! সঠিক অ্যাডমিন পাসওয়ার্ড দিন।');
+                alert('ভুল পাসওয়ার্ড!');
             }
-        });
+        }
 
-        document.getElementById('closeAdminBtn').addEventListener('click', () => {
-            document.getElementById('adminPanel').style.display = 'none';
-        });
-
-        document.getElementById('closeDlModal').addEventListener('click', () => closeModal('downloadModal'));
-        document.getElementById('closeLoginModal').addEventListener('click', () => closeModal('loginModal'));
-
-        function updateAdminUI() {
-            document.getElementById('statMovies').innerText = appData.movies.length;
-            document.getElementById('statClicks').innerText = appData.adClicks;
-            document.getElementById('statDownloads').innerText = appData.downloads;
-            const rev = (appData.downloads * appData.cpmRate).toFixed(2);
-            document.getElementById('statRevenue').innerText = `৳ ${rev}`;
-
-            document.getElementById('adLinkInput').value = appData.adLink;
-            document.getElementById('cpmInput').value = appData.cpmRate;
-
-            const list = document.getElementById('adminMovieList');
-            list.innerHTML = '';
-            appData.movies.forEach(m => {
-                const item = document.createElement('div');
-                item.className = 'admin-movie-item';
-                item.innerHTML = `
-                    <span><strong>${m.title}</strong> (${m.category})</span>
-                    <button class="btn-del" data-del="${m.id}">মুছুন</button>
-                `;
-                list.appendChild(item);
-            });
-
-            document.querySelectorAll('[data-del]').forEach(btn => {
-                btn.addEventListener('click', async (e) => {
-                    const id = e.target.getAttribute('data-del');
-                    appData.movies = appData.movies.filter(m => m.id !== id);
-                    await syncCloudData();
-                    renderMovies();
-                    updateAdminUI();
-                });
+        function renderAdminList() {
+            const box = document.getElementById('adminMovieList');
+            box.innerHTML = '';
+            movies.forEach(m => {
+                box.innerHTML += `<div class="admin-movie-item"><span>${m.title} (${m.category})</span><button class="btn-del" onclick="delMovie('${m.id}')">মুছুন</button></div>`;
             });
         }
 
-        document.getElementById('saveMonetizationBtn').addEventListener('click', async () => {
-            const newLink = document.getElementById('adLinkInput').value.trim();
-            const newCpm = parseFloat(document.getElementById('cpmInput').value) || 0;
-            if (newLink) appData.adLink = newLink;
-            appData.cpmRate = newCpm;
-            await syncCloudData();
-            updateAdminUI();
-            alert('মনিটাইজেশন সেটিংস সেভ হয়েছে!');
-        });
-
-        document.getElementById('addMovieBtn').addEventListener('click', async () => {
+        function addMovie() {
             const title = document.getElementById('mTitle').value.trim();
             const category = document.getElementById('mCategory').value;
-            const quality = document.getElementById('mQuality').value.trim() || 'HD 720p';
-            const poster = document.getElementById('mPoster').value.trim() || 'https://via.placeholder.com/300x450/151a24/ffffff?text=Movie';
+            const quality = document.getElementById('mQuality').value.trim() || '720p HD';
+            const poster = document.getElementById('mPoster').value.trim();
             const link = document.getElementById('mLink').value.trim();
+            if (!title || !link) return alert('মুভির নাম ও লিংক দিন!');
+            movies.unshift({ id: 'm' + Date.now(), title, category, quality, poster, link });
+            renderMovies();
+            renderAdminList();
+            alert('মুভি যুক্ত হয়েছে!');
+        }
 
-            if (!title || !link) {
-                alert('মুভির নাম এবং ডাউনলোড লিংক অবশ্যই দিতে হবে!');
-                return;
-            }
+        function delMovie(id) {
+            movies = movies.filter(m => m.id !== id);
+            renderMovies();
+            renderAdminList();
+        }
 
-            appData.movies.unshift({
-                id: 'm' + Date.now(),
-                title,
-                category,
-                quality,
-                poster,
-                link
-            });
-
-            document.getElementById('mTitle').value = '';
-            document.getElementById('mQuality').value = '';
+        renderMovies();
+    </script>
+</body>
+</html>
